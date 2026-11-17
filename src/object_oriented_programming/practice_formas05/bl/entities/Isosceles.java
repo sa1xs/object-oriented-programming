@@ -1,4 +1,4 @@
-package object_oriented_programming.practice_formas05.bl;
+package object_oriented_programming.practice_formas05.bl.entities;
 
 public class Isosceles extends Triangulo {
     public Isosceles(double ladoIgual, double base) {

@@ -1,4 +1,4 @@
-package object_oriented_programming.practice_formas05.bl;
+package object_oriented_programming.practice_formas05.bl.entities;
 
 public class Escaleno extends Triangulo {
     public Escaleno(double a, double b, double c) {

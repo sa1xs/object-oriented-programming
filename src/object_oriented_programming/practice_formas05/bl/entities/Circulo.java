@@ -1,10 +1,10 @@
-package object_oriented_programming.practice_formas05.bl;
+package object_oriented_programming.practice_formas05.bl.entities;
 
-public class Esfera extends Cuerpo {
+public class Circulo extends Figura {
     private double radio;
 
-    public Esfera(double radio) {
-        setRadio(radio);
+    public Circulo(double radio) {
+        this.radio = validar(radio);
     }
 
     public double getRadio() {
@@ -12,7 +12,7 @@ public class Esfera extends Cuerpo {
     }
 
     public void setRadio(double radio) {
-        this.radio = Figura.validar(radio);
+        this.radio = validar(radio);
     }
 
     @Override
@@ -22,7 +22,7 @@ public class Esfera extends Cuerpo {
 
     @Override
     public double calcularArea() {
-        return 4 * Math.PI * radio * radio;
+        return Math.PI * radio * radio;
     }
 
     @Override
@@ -30,8 +30,4 @@ public class Esfera extends Cuerpo {
         return 2 * Math.PI * radio;
     }
 
-    @Override
-    public double calcularVolumen() {
-        return 4.0 / 3 * Math.PI * radio * radio * radio;
-    }
 }

@@ -15,3 +15,6 @@ Thumbs.db
 
 # Draw.io backup files
 *.drawio.bkp
+
+# VS Code
+.vscode/

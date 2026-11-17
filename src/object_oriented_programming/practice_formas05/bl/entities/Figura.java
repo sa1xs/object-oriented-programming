@@ -1,4 +1,4 @@
-package object_oriented_programming.practice_formas05.bl;
+package object_oriented_programming.practice_formas05.bl.entities;
 
 import java.util.Arrays;
 

@@ -1,4 +1,4 @@
-package object_oriented_programming.practice_formas05.bl;
+package object_oriented_programming.practice_formas05.bl.entities;
 
 public class Rombo extends Figura {
     private double diagonalMayor, diagonalMenor;
