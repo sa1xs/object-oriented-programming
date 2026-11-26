@@ -18,3 +18,5 @@ Thumbs.db
 
 # VS Code
 .vscode/
+# Configuracion local de MySQL para ProyectoFormas
+/src/object_oriented_programming/practice_formas05/DB.properties
