@@ -1,5 +1,10 @@
 package object_oriented_programming.practice_formas05.dl.daos;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import object_oriented_programming.practice_formas05.bl.entities.RegistroForma;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
@@ -22,4 +27,21 @@ public final class EquilateroDAO {
             }
         }
     }
+
+    public static ArrayList<RegistroForma<Equilatero>> listar() throws SQLException {
+        ArrayList<RegistroForma<Equilatero>> resultado = new ArrayList<>();
+        String sql = "SELECT e.id, e.lado FROM equilateros e WHERE NOT EXISTS (SELECT 1 FROM tetraedros t WHERE t.id_cara = e.id) ORDER BY e.id";
+        try (Connection conexion = Connector.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet registros = DBAccess.ejecutarQuery(sentencia)) {
+            while (registros.next()) {
+                Equilatero forma = new Equilatero(registros.getDouble("lado"));
+                resultado.add(new RegistroForma<>(registros.getLong("id"), forma));
+            }
+        } catch (IllegalArgumentException error) {
+            throw new SQLException("Hay datos geometricos invalidos en Equilatero.", "22000", error);
+        }
+        return resultado;
+    }
+
 }

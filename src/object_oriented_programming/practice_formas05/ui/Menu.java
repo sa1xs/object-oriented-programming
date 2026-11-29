@@ -28,9 +28,15 @@ public class Menu {
             mostrarMensaje("\nProyectoFormas - Menu principal");
             mostrarMensaje("1. Agregar figura");
             mostrarMensaje("2. Agregar cuerpo");
-            for (int opcion = 3; opcion <= 11; opcion++) {
-                mostrarMensaje(opcion + ". Opcion pendiente");
-            }
+            mostrarMensaje("3. Listar figuras");
+            mostrarMensaje("4. Listar cuerpos");
+            mostrarMensaje("5. Calcular area total");
+            mostrarMensaje("6. Calcular perimetro total");
+            mostrarMensaje("7. Calcular volumen total");
+            mostrarMensaje("8. Opcion pendiente");
+            mostrarMensaje("9. Opcion pendiente");
+            mostrarMensaje("10. Eliminar figura (preparacion)");
+            mostrarMensaje("11. Opcion pendiente");
             mostrarMensaje("0. Salir");
             try {
                 seleccion = leerOpcion((byte) 11);
@@ -78,6 +84,26 @@ public class Menu {
             try {
                 seleccion = leerOpcion((byte) 4);
                 Controller.procesarAgregarCuerpo(seleccion);
+            } catch (NumberFormatException error) {
+                mostrarMensaje("Debe ingresar un numero entero entre 0 y 4.");
+            } catch (OpcionInvalidaException error) {
+                mostrarMensaje(error.getMessage());
+            }
+        } while (seleccion != 0);
+    }
+
+    public static void menuEliminarFigura() throws IOException {
+        byte seleccion = -1;
+        do {
+            mostrarMensaje("\nEliminar figura - preparacion");
+            mostrarMensaje("1. Seleccionar circulo independiente");
+            mostrarMensaje("2. Eliminar rectangulo (pendiente)");
+            mostrarMensaje("3. Eliminar rombo (pendiente)");
+            mostrarMensaje("4. Eliminar triangulo (pendiente)");
+            mostrarMensaje("0. Regresar al menu principal");
+            try {
+                seleccion = leerOpcion((byte) 4);
+                Controller.procesarEliminarFigura(seleccion);
             } catch (NumberFormatException error) {
                 mostrarMensaje("Debe ingresar un numero entero entre 0 y 4.");
             } catch (OpcionInvalidaException error) {

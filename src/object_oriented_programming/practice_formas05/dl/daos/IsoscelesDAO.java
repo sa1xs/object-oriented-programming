@@ -1,5 +1,10 @@
 package object_oriented_programming.practice_formas05.dl.daos;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import object_oriented_programming.practice_formas05.bl.entities.RegistroForma;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
@@ -22,4 +27,21 @@ public final class IsoscelesDAO {
             }
         }
     }
+
+    public static ArrayList<RegistroForma<Isosceles>> listar() throws SQLException {
+        ArrayList<RegistroForma<Isosceles>> resultado = new ArrayList<>();
+        String sql = "SELECT id, lado_igual, base FROM isosceles ORDER BY id";
+        try (Connection conexion = Connector.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet registros = DBAccess.ejecutarQuery(sentencia)) {
+            while (registros.next()) {
+                Isosceles forma = new Isosceles(registros.getDouble("lado_igual"), registros.getDouble("base"));
+                resultado.add(new RegistroForma<>(registros.getLong("id"), forma));
+            }
+        } catch (IllegalArgumentException error) {
+            throw new SQLException("Hay datos geometricos invalidos en Isosceles.", "22000", error);
+        }
+        return resultado;
+    }
+
 }

@@ -1,5 +1,10 @@
 package object_oriented_programming.practice_formas05.dl.daos;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import object_oriented_programming.practice_formas05.bl.entities.RegistroForma;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
@@ -28,4 +33,21 @@ public final class RectanguloDAO {
         Objects.requireNonNull(rectangulo, "El rectangulo es obligatorio.");
         return DBAccess.ejecutarInsert(conexion, SQL_INSERT, rectangulo.getBase(), rectangulo.getAltura());
     }
+
+    public static ArrayList<RegistroForma<Rectangulo>> listar() throws SQLException {
+        ArrayList<RegistroForma<Rectangulo>> resultado = new ArrayList<>();
+        String sql = "SELECT r.id, r.base, r.altura FROM rectangulos r WHERE NOT EXISTS (SELECT 1 FROM cilindros ci WHERE ci.id_lateral = r.id) ORDER BY r.id";
+        try (Connection conexion = Connector.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet registros = DBAccess.ejecutarQuery(sentencia)) {
+            while (registros.next()) {
+                Rectangulo forma = new Rectangulo(registros.getDouble("base"), registros.getDouble("altura"));
+                resultado.add(new RegistroForma<>(registros.getLong("id"), forma));
+            }
+        } catch (IllegalArgumentException error) {
+            throw new SQLException("Hay datos geometricos invalidos en Rectangulo.", "22000", error);
+        }
+        return resultado;
+    }
+
 }

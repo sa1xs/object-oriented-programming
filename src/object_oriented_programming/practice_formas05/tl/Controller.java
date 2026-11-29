@@ -16,6 +16,16 @@ import object_oriented_programming.practice_formas05.bl.logic.GestorIsosceles;
 import object_oriented_programming.practice_formas05.bl.logic.GestorEscaleno;
 import object_oriented_programming.practice_formas05.bl.logic.GestorCilindro;
 
+import java.util.ArrayList;
+import java.util.Locale;
+import object_oriented_programming.practice_formas05.bl.entities.RegistroForma;
+import object_oriented_programming.practice_formas05.bl.entities.Figura;
+import object_oriented_programming.practice_formas05.bl.entities.Cuerpo;
+import object_oriented_programming.practice_formas05.bl.entities.Cilindro;
+import object_oriented_programming.practice_formas05.bl.logic.GestorFigura;
+import object_oriented_programming.practice_formas05.bl.logic.GestorCuerpo;
+import object_oriented_programming.practice_formas05.bl.logic.GestorColeccion;
+
 public class Controller {
     public static void procesarSeleccionPrincipal(byte seleccion)
             throws IOException, OpcionInvalidaException {
@@ -29,15 +39,23 @@ public class Controller {
                 Menu.menuAgregarCuerpo();
                 break;
             case 3:
+                listarFiguras();
+                break;
             case 4:
+                listarCuerpos();
+                break;
             case 5:
             case 6:
             case 7:
+                calcularTotal(seleccion);
+                break;
+            case 10:
+                Menu.menuEliminarFigura();
+                break;
             case 8:
             case 9:
-            case 10:
             case 11:
-                // Pendientes de implementar en clase.
+                Menu.mostrarMensaje("Opcion pendiente de implementar.");
                 break;
             default:
                 throw new OpcionInvalidaException("Opcion principal invalida.");
@@ -183,5 +201,122 @@ public class Controller {
     private static void mostrarErrorPersistencia() {
         Menu.mostrarMensaje("No se pudo confirmar el guardado en MySQL.");
         Menu.mostrarMensaje("Revise la conexion y los registros antes de reintentar.");
+    }
+
+    public static void listarFiguras() {
+        try {
+            ArrayList<RegistroForma<? extends Figura>> figuras = GestorFigura.listarFiguras();
+            if (figuras.isEmpty()) {
+                Menu.mostrarMensaje("No hay figuras independientes registradas.");
+                return;
+            }
+            for (RegistroForma<? extends Figura> registro : figuras) {
+                Menu.mostrarMensaje("ID " + registro.getId() + " | " + registro.getForma());
+            }
+        } catch (SQLException error) {
+            mostrarErrorConsulta();
+        }
+    }
+
+    public static void listarCuerpos() {
+        try {
+            ArrayList<RegistroForma<? extends Cuerpo>> cuerpos = GestorCuerpo.listarCuerpos();
+            if (cuerpos.isEmpty()) {
+                Menu.mostrarMensaje("No hay cuerpos registrados con persistencia implementada.");
+                return;
+            }
+            for (RegistroForma<? extends Cuerpo> registro : cuerpos) {
+                Menu.mostrarMensaje("ID " + registro.getId() + " | " + registro.getForma());
+                if (registro.getForma() instanceof Cilindro) {
+                    Cilindro cilindro = (Cilindro) registro.getForma();
+                    Menu.mostrarMensaje("  Base circular: radio=" + cilindro.getBase().getRadio()
+                            + " | Rectangulo lateral: base=" + cilindro.getLateral().getBase()
+                            + ", altura=" + cilindro.getLateral().getAltura());
+                }
+            }
+        } catch (SQLException error) {
+            mostrarErrorConsulta();
+        }
+    }
+
+    public static void calcularTotal(byte seleccion) {
+        try {
+            double total;
+            String nombre;
+            switch (seleccion) {
+                case 5:
+                    total = GestorColeccion.calcularAreaTotal();
+                    nombre = "Area total";
+                    break;
+                case 6:
+                    total = GestorColeccion.calcularPerimetroTotal();
+                    nombre = "Perimetro total";
+                    break;
+                case 7:
+                    total = GestorColeccion.calcularVolumenTotal();
+                    nombre = "Volumen total";
+                    break;
+                default:
+                    throw new IllegalArgumentException("Opcion de calculo invalida.");
+            }
+            Menu.mostrarMensaje(String.format(Locale.ROOT, "%s: %.6f", nombre, total));
+        } catch (SQLException error) {
+            mostrarErrorConsulta();
+        }
+    }
+
+    public static void procesarEliminarFigura(byte seleccion)
+            throws IOException, OpcionInvalidaException {
+        switch (seleccion) {
+            case 0:
+                break;
+            case 1:
+                prepararEliminarCirculo();
+                break;
+            case 2:
+            case 3:
+            case 4:
+                Menu.mostrarMensaje("La eliminacion de esta figura esta pendiente.");
+                break;
+            default:
+                throw new OpcionInvalidaException("Opcion de eliminacion invalida.");
+        }
+    }
+
+    public static void prepararEliminarCirculo() throws IOException {
+        try {
+            ArrayList<RegistroForma<Circulo>> circulos = GestorCirculo.listar();
+            if (circulos.isEmpty()) {
+                Menu.mostrarMensaje("No hay circulos independientes para seleccionar.");
+                return;
+            }
+            for (RegistroForma<Circulo> registro : circulos) {
+                Menu.mostrarMensaje("ID " + registro.getId() + " | " + registro.getForma());
+            }
+            while (true) {
+                Menu.mostrarMensaje("Ingrese un ID positivo de circulo independiente:");
+                long id;
+                try {
+                    id = Long.parseLong(Menu.leerTexto());
+                } catch (NumberFormatException error) {
+                    Menu.mostrarMensaje("El ID debe ser un entero positivo.");
+                    continue;
+                }
+                if (id <= 0) {
+                    Menu.mostrarMensaje("El ID debe ser positivo.");
+                } else if (!GestorCirculo.existeCirculoIndependiente(id)) {
+                    Menu.mostrarMensaje("No existe un circulo independiente con ese ID.");
+                } else {
+                    Menu.mostrarMensaje("Circulo ID " + id + " verificado. La eliminacion real esta pendiente; no se elimino el registro.");
+                    break;
+                }
+            }
+        } catch (SQLException error) {
+            mostrarErrorConsulta();
+        }
+    }
+
+    private static void mostrarErrorConsulta() {
+        Menu.mostrarMensaje("No se pudo completar la consulta. Revise la conexion, las tablas y los datos geometricos.");
     }
 }

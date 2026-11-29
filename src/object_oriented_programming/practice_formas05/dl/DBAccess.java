@@ -74,4 +74,9 @@ public final class DBAccess {
             throw new SQLException("La conexion no esta disponible.", "08003");
         }
     }
+
+    /** El DAO debe cerrar el ResultSet y la sentencia con try-with-resources. */
+    public static ResultSet ejecutarQuery(PreparedStatement sentencia) throws SQLException {
+        return sentencia.executeQuery();
+    }
 }

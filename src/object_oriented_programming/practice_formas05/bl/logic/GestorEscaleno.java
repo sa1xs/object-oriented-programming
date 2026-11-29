@@ -1,5 +1,8 @@
 package object_oriented_programming.practice_formas05.bl.logic;
 
+import java.util.ArrayList;
+import object_oriented_programming.practice_formas05.bl.entities.RegistroForma;
+
 import java.sql.SQLException;
 import object_oriented_programming.practice_formas05.bl.entities.Escaleno;
 import object_oriented_programming.practice_formas05.dl.daos.EscalenoDAO;
@@ -10,4 +13,9 @@ public class GestorEscaleno {
         EscalenoDAO.insertar(escaleno);
         return escaleno;
     }
+
+    public static ArrayList<RegistroForma<Escaleno>> listar() throws SQLException {
+        return EscalenoDAO.listar();
+    }
+
 }
